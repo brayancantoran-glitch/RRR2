@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yura Snacks | Barras Energéticas de Kiwicha y Cacao</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO (Paleta oficial Yura Snacks)
+       ========================================================================== */
+    :root {
+      --azul-marino: #0B1F3A;
+      --azul-tarjeta: #112A4C;
+      --azul-borde: #1E3F6B;
+      --verde-azulado: #0F766E;
+      --verde-hover: #115E59;
+      --dorado: #D4A017;
+      --dorado-suave: rgba(212, 160, 23, 0.16);
+      --texto-claro: #F8FAFC;
+      --texto-secundario: #CBD5E1;
+      --error: #F87171;
+      --exito: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--azul-marino);
+      color: var(--texto-claro);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO Y NAVEGACIÓN
+       ========================================================================== */
+    header {
+      background: linear-gradient(180deg, #08172B 0%, var(--azul-marino) 100%);
+      border-bottom: 1px solid var(--azul-borde);
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .contenedor {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .marca h1 {
+      font-size: 1.35rem;
+      color: var(--dorado);
+      letter-spacing: 0.3px;
+    }
+
+    .marca p {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+    }
+
+    .btn-panel {
+      background-color: var(--dorado-suave);
+      color: var(--dorado);
+      border: 1px solid var(--dorado);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-panel:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       SECCIONES Y TARJETAS
+       ========================================================================== */
+    section {
+      margin-top: 1.5rem;
+    }
+
+    .titulo-seccion {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tarjeta {
+      background-color: var(--azul-tarjeta);
+      border: 1px solid var(--azul-borde);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    /* ==========================================================================
+       CATÁLOGO DE PRODUCTOS
+       ========================================================================== */
+    .producto-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .producto-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .producto-desc {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+      margin-bottom: 0.35rem;
+    }
+
+    .producto-precio {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+
+    .etiqueta-ahorro {
+      display: inline-block;
+      background-color: var(--dorado-suave);
+      color: var(--dorado);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+    }
+
+    /* Controles grandes táctiles para celular */
+    .controles-cantidad {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--azul-marino);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--azul-borde);
+    }
+
+    .btn-cantidad {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--verde-azulado);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-cantidad:hover {
+      background-color: var(--verde-hover);
+    }
+
+    .btn-cantidad.restar {
+      background-color: #1E3A5F;
+    }
+
+    .valor-cantidad {
+      min-width: 28px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESUMEN DEL CARRITO
+       ========================================================================== */
+    .linea-resumen {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+    }
+
+    .linea-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--azul-borde);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+
+    .carrito-vacio {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    /* ==========================================================================
+       FORMULARIO DE ENTREGA
+       ========================================================================== */
+    .grupo-campo {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--texto-claro);
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+      background-color: var(--azul-marino);
+      color: var(--texto-claro);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--dorado);
+      border-color: var(--dorado);
+    }
+
+    .mensaje-error {
+      color: var(--error);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .mensaje-error.activo {
+      display: block;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      min-height: 54px;
+      background-color: var(--verde-azulado);
+      color: #FFFFFF;
+      border: 2px solid var(--dorado);
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--verde-hover);
+    }
+
+    .aviso-confirmacion {
+      margin-top: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--exito);
+      color: var(--exito);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* ==========================================================================
+       PANEL DE LA EMPRENDEDORA
+       ========================================================================== */
+    .oculto {
+      display: none !important;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-caja {
+      background-color: var(--azul-marino);
+      border: 1px solid var(--azul-borde);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .kpi-etiqueta {
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+    }
+
+    .kpi-valor {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dorado);
+      margin-top: 0.2rem;
+    }
+
+    .tabla-responsive {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 0.65rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--azul-borde);
+    }
+
+    th {
+      background-color: #08172B;
+      color: var(--dorado);
+      font-weight: 700;
+    }
+
+    .acciones-panel {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .btn-secundario {
+      flex: 1;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--dorado);
+      background-color: var(--dorado);
+      color: #0B1F3A;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-cerrar-panel {
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+      background-color: var(--azul-marino);
+      color: var(--texto-secundario);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="contenedor header-flex">
+      <div class="marca">
+        <h1>Yura Snacks</h1>
+        <p>Energía andina de kiwicha y cacao • Lima</p>
+      </div>
+      <button type="button" class="btn-panel" id="btnAbrirPanel">
+        Panel Dueña
+      </button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- ======================================================================
+         VISTA 1: TIENDA Y FORMULARIO DE PEDIDO
+         ====================================================================== -->
+    <div id="vistaTienda">
+      <!-- 1. CATÁLOGO -->
+      <section>
+        <h2 class="titulo-seccion">1. Elige tus barras energéticas</h2>
+        <div id="listaProductos"></div>
+      </section>
+
+      <!-- 2. CARRITO Y TOTAL -->
+      <section>
+        <h2 class="titulo-seccion">2. Resumen de tu pedido</h2>
+        <div class="tarjeta" id="cajaCarrito">
+          <div id="detalleCarrito" class="carrito-vacio">
+            Aún no agregas barras. Usa el botón + arriba.
+          </div>
+          <div id="totalesCarrito" class="oculto">
+            <div class="linea-resumen">
+              <span>Subtotal productos</span>
+              <span id="textoSubtotal">S/ 0.00</span>
+            </div>
+            <div class="linea-resumen">
+              <span>Delivery (<span id="textoDistritoEnvio">elige distrito</span>)</span>
+              <span id="textoEnvio">S/ 0.00</span>
+            </div>
+            <div class="linea-total">
+              <span>Total a pagar</span>
+              <span id="textoTotal">S/ 0.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FORMULARIO DE DATOS -->
+      <section>
+        <h2 class="titulo-seccion">3. Datos para tu entrega en Lima</h2>
+        <form class="tarjeta" id="formPedido" novalidate>
+          <div class="grupo-campo">
+            <label for="nombre">Nombre y apellido *</label>
+            <input type="text" id="nombre" placeholder="Ej. Camila Rojas" required />
+            <div class="mensaje-error" id="errNombre">Ingresa tu nombre completo (mínimo 3 letras).</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="celular">Celular (WhatsApp) *</label>
+            <input type="tel" id="celular" inputmode="numeric" maxlength="9" placeholder="Ej. 987654321" required />
+            <div class="mensaje-error" id="errCelular">Ingresa un celular válido de 9 dígitos que empiece con 9.</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="distrito">Distrito de entrega *</label>
+            <select id="distrito" required>
+              <option value="">-- Selecciona tu distrito --</option>
+              <option value="Miraflores">Miraflores (Delivery S/ 5.00)</option>
+              <option value="San Borja">San Borja (Delivery S/ 5.00)</option>
+              <option value="Jesús María">Jesús María (Delivery S/ 6.00)</option>
+              <option value="Surco">Surco (Delivery S/ 7.00)</option>
+              <option value="Lima Cercado">Lima Cercado (Delivery S/ 8.00)</option>
+            </select>
+            <div class="mensaje-error" id="errDistrito">Selecciona un distrito disponible para calcular el envío.</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="direccion">Dirección exacta y referencia *</label>
+            <input type="text" id="direccion" placeholder="Ej. Av. Benavides 1234, Dpto 302" required />
+            <div class="mensaje-error" id="errDireccion">Escribe una dirección completa (mínimo 6 caracteres).</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="fecha">Fecha de entrega *</label>
+            <input type="date" id="fecha" required />
+            <div class="mensaje-error" id="errFecha">Elige una fecha válida (hoy o posterior).</div>
+          </div>
+
+          <div class="mensaje-error" id="errCarrito" style="margin-bottom: 0.75rem;">
+            Agrega al menos 1 producto al carrito antes de enviar tu pedido.
+          </div>
+
+          <button type="submit" class="btn-whatsapp">
+            Enviar pedido por WhatsApp
+          </button>
+
+          <div class="aviso-confirmacion" id="avisoExito">
+            ¡Pedido guardado! Se abrió WhatsApp con tu resumen listo para enviar.
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VISTA 2: ACCESO Y PANEL DE LA EMPRENDEDORA
+         ====================================================================== -->
+    <section id="vistaAcceso" class="oculto">
+      <div class="tarjeta">
+        <h2 class="titulo-seccion">Acceso para la emprendedora</h2>
+        <p style="font-size: 0.9rem; color: var(--texto-secundario); margin-bottom: 1rem;">
+          Ingresa tu clave para ver los pedidos guardados en este celular y descargar el Excel (CSV).
+        </p>
+        <div class="grupo-campo">
+          <label for="claveInput">Clave de acceso</label>
+          <input type="password" id="claveInput" placeholder="Escribe la clave..." />
+          <div class="mensaje-error" id="errClave">Clave incorrecta. Intenta de nuevo.</div>
+        </div>
+        <div class="acciones-panel">
+          <button type="button" class="btn-secundario" id="btnIngresarPanel">Entrar al panel</button>
+          <button type="button" class="btn-cerrar-panel" id="btnVolverTienda1">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="vistaPanel" class="oculto">
+      <div class="tarjeta">
+        <div class="header-flex" style="margin-bottom: 1rem;">
+          <h2 class="titulo-seccion" style="margin-bottom: 0;">Panel de Pedidos Yura</h2>
+          <button type="button" class="btn-cerrar-panel" id="btnVolverTienda2">Cerrar panel</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-caja">
+            <div class="kpi-etiqueta">Total vendido (inc. envío)</div>
+            <div class="kpi-valor" id="kpiTotalVendido">S/ 0.00</div>
+          </div>
+          <div class="kpi-caja">
+            <div class="kpi-etiqueta">Pedidos registrados</div>
+            <div class="kpi-valor" id="kpiCantidadPedidos">0</div>
+          </div>
+        </div>
+
+        <div class="acciones-panel">
+          <button type="button" class="btn-secundario" id="btnExportarCSV">
+            Descargar reporte CSV
+          </button>
+        </div>
+
+        <div class="tabla-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Clienta</th>
+                <th>Distrito</th>
+                <th>Detalle</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPedidosBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURACIÓN INICIAL Y DATOS DEL NEGOCIO
+       ========================================================================== */
+    const TELEFONO_WHATSAPP = "51987654321";
+    const CLAVE_STORAGE = "yura_snacks_pedidos_v1";
+
+    // NOTA DE SEGURIDAD: Esta clave de demostración está visible en el código
+    // del navegador y NO representa seguridad real para datos sensibles.
+    const CLAVE_DEMO = "yura2026";
+
+    // Catálogo oficial de productos en soles (S/)
+    const PRODUCTOS = [
+      {
+        id: "unidad",
+        nombre: "Barra Kiwicha y Cacao (Unidad)",
+        descripcion: "45g de kiwicha pop, cacao orgánico y miel de abeja.",
+        precio: 6.00,
+        etiqueta: ""
+      },
+      {
+        id: "pack4",
+        nombre: "Pack x4 Barras Kiwicha y Cacao",
+        descripcion: "Ideal para tu semana de oficina o pre-entreno.",
+        precio: 22.00,
+        etiqueta: "Ahorras S/ 2"
+      },
+      {
+        id: "pack12",
+        nombre: "Pack x12 Barras Kiwicha y Cacao",
+        descripcion: "Caja familiar o para compartir en la chamba.",
+        precio: 62.00,
+        etiqueta: "Ahorras S/ 10"
+      }
+    ];
+
+    // Tarifario de delivery por distrito en Lima
+    const TARIFAS_ENVIO = {
+      "Miraflores": 5.00,
+      "San Borja": 5.00,
+      "Jesús María": 6.00,
+      "Surco": 7.00,
+      "Lima Cercado": 8.00
+    };
+
+    // Estado del carrito en memoria
+    const carrito = {
+      unidad: 0,
+      pack4: 0,
+      pack12: 0
+    };
+
+    /* ==========================================================================
+       2. UTILIDADES DE FECHA Y DATOS DE EJEMPLO EN LOCALSTORAGE
+       ========================================================================== */
+    function obtenerFechaHoyISO() {
+      const hoy = new Date();
+      const anio = hoy.getFullYear();
+      const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dia = String(hoy.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    function obtenerFechaMananaISO() {
+      const manana = new Date();
+      manana.setDate(manana.getDate() + 1);
+      const anio = manana.getFullYear();
+      const mes = String(manana.getMonth() + 1).padStart(2, "0");
+      const dia = String(manana.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    // Precarga 3 pedidos de prueba si es la primera vez que se abre la app
+    function inicializarPedidosDePrueba() {
+      const guardados = localStorage.getItem(CLAVE_STORAGE);
+      if (!guardados) {
+        const hoy = obtenerFechaHoyISO();
+        const manana = obtenerFechaMananaISO();
+        const pedidosIniciales = [
+          {
+            id: 1001,
+            fechaEntrega: hoy,
+            nombre: "Camila Rojas",
+            celular: "991234567",
+            distrito: "Surco",
+            direccion: "Jr. Monterrey 245, Chacarilla",
+            detalle: "1x Pack x4 Barras Kiwicha y Cacao",
+            subtotal: 22.00,
+            envio: 7.00,
+            total: 29.00
+          },
+          {
+            id: 1002,
+            fechaEntrega: hoy,
+            nombre: "Lucía Paredes",
+            celular: "984567123",
+            distrito: "San Borja",
+            direccion: "Av. Aviación 2890, Dpto 401",
+            detalle: "12x Barra Kiwicha y Cacao (Unidad)",
+            subtotal: 72.00,
+            envio: 5.00,
+            total: 77.00
+          },
+          {
+            id: 1003,
+            fechaEntrega: manana,
+            nombre: "Valeria Mendoza",
+            celular: "976543210",
+            distrito: "Miraflores",
+            direccion: "Calle Schell 310, Oficina 5B",
+            detalle: "1x Pack x12 Barras Kiwicha y Cacao",
+            subtotal: 62.00,
+            envio: 5.00,
+            total: 67.00
+          }
+        ];
+        localStorage.setItem(CLAVE_STORAGE, JSON.stringify(pedidosIniciales));
+      }
+    }
+
+    function obtenerPedidos() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function guardarPedido(nuevoPedido) {
+      const pedidos = obtenerPedidos();
+      pedidos.unshift(nuevoPedido);
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(pedidos));
+    }
+
+    /* ==========================================================================
+       3. RENDERIZADO DEL CATÁLOGO Y CÁLCULO DEL CARRITO
+       ========================================================================== */
+    function renderizarCatalogo() {
+      const contenedor = document.getElementById("listaProductos");
+      contenedor.innerHTML = "";
+
+      PRODUCTOS.forEach((prod) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta producto-item";
+
+        const badgeHTML = prod.etiqueta
+          ? `<span class="etiqueta-ahorro">${prod.etiqueta}</span>`
+          : "";
+
+        tarjeta.innerHTML = `
+          <div class="producto-info">
+            <h3>${prod.nombre}</h3>
+            <p class="producto-desc">${prod.descripcion}</p>
+            <div class="producto-precio">
+              S/ ${prod.precio.toFixed(2)} ${badgeHTML}
+            </div>
+          </div>
+          <div class="controles-cantidad">
+            <button type="button" class="btn-cantidad restar" aria-label="Quitar ${prod.nombre}" data-id="${prod.id}" data-accion="restar">-</button>
+            <span class="valor-cantidad" id="cant-${prod.id}">${carrito[prod.id]}</span>
+            <button type="button" class="btn-cantidad" aria-label="Agregar ${prod.nombre}" data-id="${prod.id}" data-accion="sumar">+</button>
+          </div>
+        `;
+        contenedor.appendChild(tarjeta);
+      });
+
+      // Asignar eventos a los botones + y -
+      contenedor.querySelectorAll(".btn-cantidad").forEach((boton) => {
+        boton.addEventListener("click", () => {
+          const id = boton.getAttribute("data-id");
+          const accion = boton.getAttribute("data-accion");
+          if (accion === "sumar") {
+            carrito[id] += 1;
+          } else if (accion === "restar" && carrito[id] > 0) {
+            carrito[id] -= 1;
+          }
+          document.getElementById(`cant-${id}`).textContent = carrito[id];
+          actualizarResumenCarrito();
+        });
+      });
+    }
+
+    function calcularTotales() {
+      let subtotal = 0;
+      const itemsSeleccionados = [];
+
+      PRODUCTOS.forEach((prod) => {
+        const cant = carrito[prod.id];
+        if (cant > 0) {
+          const importe = cant * prod.precio;
+          subtotal += importe;
+          itemsSeleccionados.push({
+            nombre: prod.nombre,
+            cantidad: cant,
+            importe: importe
+          });
+        }
+      });
+
+      const distritoSeleccionado = document.getElementById("distrito").value;
+      const costoEnvio = TARIFAS_ENVIO[distritoSeleccionado] || 0;
+      const total = subtotal + costoEnvio;
+
+      return { subtotal, costoEnvio, total, distritoSeleccionado, itemsSeleccionados };
+    }
+
+    function actualizarResumenCarrito() {
+      const { subtotal, costoEnvio, total, distritoSeleccionado, itemsSeleccionados } = calcularTotales();
+      const detalleDiv = document.getElementById("detalleCarrito");
+      const totalesDiv = document.getElementById("totalesCarrito");
+
+      if (itemsSeleccionados.length === 0) {
+        detalleDiv.className = "carrito-vacio";
+        detalleDiv.textContent = "Aún no agregas barras. Usa el botón + arriba.";
+        totalesDiv.classList.add("oculto");
+        return;
+      }
+
+      document.getElementById("errCarrito").classList.remove("activo");
+      detalleDiv.className = "";
+      detalleDiv.innerHTML = itemsSeleccionados
+        .map(
+          (item) => `
+          <div class="linea-resumen">
+            <span>${item.cantidad}x ${item.nombre}</span>
+            <span>S/ ${item.importe.toFixed(2)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("textoSubtotal").textContent = `S/ ${subtotal.toFixed(2)}`;
+      document.getElementById("textoDistritoEnvio").textContent = distritoSeleccionado || "elige distrito";
+      document.getElementById("textoEnvio").textContent = distritoSeleccionado ? `S/ ${costoEnvio.toFixed(2)}` : "Por definir";
+      document.getElementById("textoTotal").textContent = `S/ ${total.toFixed(2)}`;
+      totalesDiv.classList.remove("oculto");
+    }
+
+    /* ==========================================================================
+       4. VALIDACIÓN DE FORMULARIO Y ENVÍO POR WHATSAPP
+       ========================================================================== */
+    function validarFormulario() {
+      let esValido = true;
+      const hoy = obtenerFechaHoyISO();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const celular = document.getElementById("celular").value.trim();
+      const distrito = document.getElementById("distrito").value;
+      const direccion = document.getElementById("direccion").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const { itemsSeleccionados } = calcularTotales();
+
+      // Validar carrito con al menos 1 producto
+      if (itemsSeleccionados.length === 0) {
+        document.getElementById("errCarrito").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errCarrito").classList.remove("activo");
+      }
+
+      // Validar nombre
+      if (nombre.length < 3) {
+        document.getElementById("errNombre").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errNombre").classList.remove("activo");
+      }
+
+      // Validar celular peruano: 9 dígitos empezando en 9
+      const regexCelularPeru = /^9\d{8}$/;
+      if (!regexCelularPeru.test(celular)) {
+        document.getElementById("errCelular").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errCelular").classList.remove("activo");
+      }
+
+      // Validar distrito
+      if (!TARIFAS_ENVIO.hasOwnProperty(distrito)) {
+        document.getElementById("errDistrito").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errDistrito").classList.remove("activo");
+      }
+
+      // Validar dirección
+      if (direccion.length < 6) {
+        document.getElementById("errDireccion").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errDireccion").classList.remove("activo");
+      }
+
+      // Validar fecha (no vacía y no anterior a hoy)
+      if (!fecha || fecha < hoy) {
+        document.getElementById("errFecha").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errFecha").classList.remove("activo");
+      }
+
+      return esValido;
+    }
+
+    function manejarEnvioPedido(evento) {
+      evento.preventDefault();
+      if (!validarFormulario()) {
+        return;
+      }
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const celular = document.getElementById("celular").value.trim();
+      const distrito = document.getElementById("distrito").value;
+      const direccion = document.getElementById("direccion").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const { subtotal, costoEnvio, total, itemsSeleccionados } = calcularTotales();
+
+      const detalleTexto = itemsSeleccionados
+        .map((item) => `${item.cantidad}x ${item.nombre}`)
+        .join(", ");
+
+      // 1. Guardar en localStorage
+      const nuevoPedido = {
+        id: Date.now(),
+        fechaEntrega: fecha,
+        nombre: nombre,
+        celular: celular,
+        distrito: distrito,
+        direccion: direccion,
+        detalle: detalleTexto,
+        subtotal: subtotal,
+        envio: costoEnvio,
+        total: total
+      };
+      guardarPedido(nuevoPedido);
+
+      // 2. Construir mensaje claro y cercano para WhatsApp
+      const lineasProductos = itemsSeleccionados
+        .map((item) => `• ${item.cantidad}x ${item.nombre} (S/ ${item.importe.toFixed(2)})`)
+        .join("\n");
+
+      const mensajeWhatsApp =
+        `¡Hola Yura Snacks! Quiero hacer un pedido:\n\n` +
+        `*Clienta:* ${nombre}\n` +
+        `*Celular:* ${celular}\n` +
+        `*Distrito:* ${distrito}\n` +
+        `*Dirección:* ${direccion}\n` +
+        `*Fecha de entrega:* ${fecha}\n\n` +
+        `*Pedido:*\n${lineasProductos}\n\n` +
+        `*Subtotal:* S/ ${subtotal.toFixed(2)}\n` +
+        `*Delivery (${distrito}):* S/ ${costoEnvio.toFixed(2)}\n` +
+        `*TOTAL A PAGAR:* S/ ${total.toFixed(2)}`;
+
+      const urlWhatsApp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+
+      // Mostrar confirmación visual y abrir WhatsApp
+      const aviso = document.getElementById("avisoExito");
+      aviso.style.display = "block";
+      window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+    }
+
+    /* ==========================================================================
+       5. PANEL DE LA EMPRENDEDORA Y EXPORTACIÓN CSV
+       ========================================================================== */
+    function mostrarVista(vista) {
+      document.getElementById("vistaTienda").classList.add("oculto");
+      document.getElementById("vistaAcceso").classList.add("oculto");
+      document.getElementById("vistaPanel").classList.add("oculto");
+      document.getElementById(vista).classList.remove("oculto");
+    }
+
+    function renderizarPanelEmprendedora() {
+      const pedidos = obtenerPedidos();
+      const tbody = document.getElementById("tablaPedidosBody");
+      tbody.innerHTML = "";
+
+      let totalVendido = 0;
+
+      pedidos.forEach((ped) => {
+        totalVendido += Number(ped.total) || 0;
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${ped.fechaEntrega}</td>
+          <td><strong>${ped.nombre}</strong><br><small>${ped.celular}</small></td>
+          <td>${ped.distrito}<br><small>${ped.direccion}</small></td>
+          <td>${ped.detalle}</td>
+          <td><strong>S/ ${Number(ped.total).toFixed(2)}</strong></td>
+        `;
+        tbody.appendChild(fila);
+      });
+
+      document.getElementById("kpiTotalVendido").textContent = `S/ ${totalVendido.toFixed(2)}`;
+      document.getElementById("kpiCantidadPedidos").textContent = pedidos.length;
+    }
+
+    function exportarPedidosCSV() {
+      const pedidos = obtenerPedidos();
+      const encabezados = [
+        "ID",
+        "Fecha Entrega",
+        "Clienta",
+        "Celular",
+        "Distrito",
+        "Direccion",
+        "Detalle Pedido",
+        "Subtotal (S/)",
+        "Envio (S/)",
+        "Total (S/)"
+      ];
+
+      const escaparCSV = (valor) => `"${String(valor).replace(/"/g, '""')}"`;
+
+      const filas = pedidos.map((p) =>
+        [
+          p.id,
+          p.fechaEntrega,
+          p.nombre,
+          p.celular,
+          p.distrito,
+          p.direccion,
+          p.detalle,
+          Number(p.subtotal).toFixed(2),
+          Number(p.envio).toFixed(2),
+          Number(p.total).toFixed(2)
+        ]
+          .map(escaparCSV)
+          .join(",")
+      );
+
+      // BOM UTF-8 para que Excel abra tildes y ñ correctamente
+      const contenidoCSV = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
+      const blob = new Blob([contenidoCSV], { type: "text/csv;charset=utf-8;" });
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(blob);
+      enlace.download = `pedidos_yura_snacks_${obtenerFechaHoyISO()}.csv`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+    }
+
+    /* ==========================================================================
+       6. ARRANQUE DE LA APLICACIÓN
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      inicializarPedidosDePrueba();
+      renderizarCatalogo();
+
+      // Configurar fecha mínima de entrega = hoy
+      const inputFecha = document.getElementById("fecha");
+      const hoy = obtenerFechaHoyISO();
+      inputFecha.min = hoy;
+      inputFecha.value = hoy;
+
+      // Recalcular envío al cambiar de distrito
+      document.getElementById("distrito").addEventListener("change", actualizarResumenCarrito);
+
+      // Filtrar solo números en el campo celular
+      document.getElementById("celular").addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 9);
+      });
+
+      // Envío del formulario
+      document.getElementById("formPedido").addEventListener("submit", manejarEnvioPedido);
+
+      // Navegación hacia el panel de la emprendedora
+      document.getElementById("btnAbrirPanel").addEventListener("click", () => {
+        document.getElementById("claveInput").value = "";
+        document.getElementById("errClave").classList.remove("activo");
+        mostrarVista("vistaAcceso");
+      });
+
+      document.getElementById("btnIngresarPanel").addEventListener("click", () => {
+        const claveIngresada = document.getElementById("claveInput").value.trim();
+        if (claveIngresada === CLAVE_DEMO) {
+          document.getElementById("errClave").classList.remove("activo");
+          renderizarPanelEmprendedora();
+          mostrarVista("vistaPanel");
+        } else {
+          document.getElementById("errClave").classList.add("activo");
+        }
+      });
+
+      document.getElementById("btnVolverTienda1").addEventListener("click", () => mostrarVista("vistaTienda"));
+      document.getElementById("btnVolverTienda2").addEventListener("click", () => mostrarVista("vistaTienda"));
+      document.getElementById("btnExportarCSV").addEventListener("click", exportarPedidosCSV);
+    });
+  </script>
+</body>
+</html>
